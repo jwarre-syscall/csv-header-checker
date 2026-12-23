@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="yjAC1-BbUr4j-VlcwDLgQsUSrCoGcK6sC0eGb_lT5Og"><link rel="canonical" href="https://jwarre-syscall.github.io/csv-header-checker/"><meta name="msvalidate.01" content="779211D2120D1FCC35C66B6B4EC82297" />
-<title>CSV header checker | Find missing and duplicate columns</title>
+<link rel="alternate" type="application/rss+xml" title="Mountain tools" href="tools.xml"><meta property="og:title" content="CSV header checker"><meta property="og:url" content="https://jwarre-syscall.github.io/csv-header-checker/"><title>CSV header checker | Find missing and duplicate columns</title>
 <meta name="description" content="Compare your CSV header with an import template. Check missing, repeated, blank and unexpected column names in your browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://167.114.145.65; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>
@@ -13,7 +13,15 @@
 <button id="check">Check columns</button><button id="demo">Try example</button><button id="clear">Clear</button>
 <pre id="output" aria-live="polite">Ready for two headers.</pre>
 <p>Use commas for separators. Enclose names containing commas in double quotes. Capitalization, spaces and column order matter. No data rows are inspected.</p>
-<nav aria-label="More free tools" style="display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0"><a href="duplicates.html">CSV duplicate finder</a><a href="columns.html">CSV column comparison</a><a href="hourly.html">Freelance hourly rate calculator</a><a href="runway.html">Cash flow runway calculator</a></nav><footer>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&utm_medium=referral&utm_campaign=csv_header" rel="noreferrer">Mountain’s free CSV guide and examples</a> on Payhip<p style="font-size:14px">Anonymous page and guide-click counts include a broad referral category. No cookies or form entries are sent. Do Not Track and Global Privacy Control are respected.</p>
+<nav aria-label="More free tools" style="display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0"><a href="duplicates.html">CSV duplicate finder</a><a href="columns.html">CSV column comparison</a><a href="hourly.html">Freelance hourly rate calculator</a><a href="runway.html">Cash flow runway calculator</a></nav><aside style="padding:18px 0;border-top:1px solid #94aaa5"><strong>Check more than headers</strong>
+ <p><a id="related51" rel="noreferrer" href="https://payhip.com/b/4AO72?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tools51&amp;utm_content=index">Explore CSV Auditor</a> · Optional paid tool on Payhip</p>
+ <a href="tools.xml">Free tools RSS</a> · <button type="button" id="copy51" style="font-size:14px">Copy tool link</button> <span id="copied51" role="status"></span></aside>
+<script>
+document.getElementById('copy51').onclick=async()=>{
+ const msg=document.getElementById('copied51')
+ try{await navigator.clipboard.writeText('https://jwarre-syscall.github.io/csv-header-checker/');msg.textContent='Link copied'}catch{msg.textContent='https://jwarre-syscall.github.io/csv-header-checker/'}
+}
+</script><footer>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&utm_medium=referral&utm_campaign=csv_header" rel="noreferrer">Mountain’s free CSV guide and examples</a> on Payhip<p style="font-size:14px">Anonymous counts cover page views, tool button and link clicks, label versions and broad referral category. No cookies or form entries are sent. Do Not Track and Global Privacy Control are respected.</p>
 <script>
 (()=>{
  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return
@@ -21,9 +29,14 @@
  try{host=new URL(document.referrer).hostname}catch{}
  const kind=!host?'direct':host===location.hostname?'internal':/(^|\.)(google|bing|duckduckgo|yahoo)\./.test(host)?'search':/(^|\.)(pinterest|reddit|facebook|linkedin)\./.test(host)?'social':'other'
  const send=event=>fetch('https://167.114.145.65/mountain/home/'+event+'/'+kind,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
- const view=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',view);send('view')}}
+ const link=document.getElementById('related51')
+ const variant=Math.random()<0.5?'A':'B'
+ if(variant==='B')link.textContent=link.textContent.replace('Explore ','See details for ')
+ link.addEventListener('click',()=>send('product'+variant),{once:true})
+ document.getElementById('check').addEventListener('click',()=>send('use'+variant),{once:true})
+ const view=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',view);send('view');send('show'+variant)}}
  document.addEventListener('visibilitychange',view);view()
- document.querySelectorAll('a[href^="https://payhip.com/"]').forEach(a=>a.addEventListener('click',()=>send('guide')))
+ document.querySelectorAll('a[href^="https://payhip.com/YellowMountain/"]').forEach(a=>a.addEventListener('click',()=>send('guide')))
 })()
 </script></footer></main>
 <script>

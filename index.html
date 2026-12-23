@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV header checker | Find missing and duplicate columns</title>
+<meta name="description" content="Compare your CSV header with an import template. Check missing, repeated, blank and unexpected column names in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f34;font:17px/1.5 system-ui}main{max-width:850px;margin:auto;padding:5vw 5%}b{font-size:13px;letter-spacing:.16em;color:#01685f}h1{font:clamp(38px,6vw,64px)/1 Georgia;margin:24px 0}label{display:block;font-weight:650;margin-top:20px}textarea{display:block;width:100%;padding:14px;border:1px solid #819b93;border-radius:7px;margin-top:6px;font:16px/1.5 monospace}button{background:#105b52;color:white;font:inherit;cursor:pointer;border:0;border-radius:6px;margin:15px 8px 0 0;padding:10px 16px}button+button{background:#dbe8df;color:#143831}pre{border-left:4px solid #cf7436;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;font:16px/1.65 monospace}a{color:#00635c}footer{border-top:1px solid #b6cac3;margin-top:35px;padding-top:16px;font-size:15px}
+</style></head><body><main><b>MOUNTAIN &nbsp; / &nbsp; DATA TOOLS</b><h1>CSV header checker</h1>
+<p>Paste only the first row of each CSV. Compare exact column names before importing your data. This tool processes text in your browser and works offline after saving the page.</p>
+<label>Expected header<textarea id="expected" maxlength="16384" spellcheck="false" rows="2" placeholder="order_id,date,total"></textarea></label>
+<label>Header from your export<textarea id="actual" maxlength="16384" spellcheck="false" rows="2" placeholder="order_id,date,date,amount"></textarea></label>
+<button id="check">Check columns</button><button id="demo">Try example</button><button id="clear">Clear</button>
+<pre id="output" aria-live="polite">Ready for two headers.</pre>
+<p>Use commas for separators. Enclose names containing commas in double quotes. Capitalization, spaces and column order matter. No data rows are inspected.</p>
+<footer>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&utm_medium=referral&utm_campaign=csv_header" rel="noreferrer">Mountain’s free CSV guide and examples</a> on Payhip</footer></main>
+<script>
+function parse(s){
+ s=s.replace(/^\uFEFF/,'').replace(/\r?\n$/,'')
+ if(!s.trim()||/[\r\n]/.test(s))throw Error('Enter one nonempty header per box.')
+ const row=[];let field='',quoted=false,closed=false
+ for(let i=0;i<s.length;i++){
+  const c=s[i]
+  if(quoted){
+   if(c!=='"')field+=c
+   else if(s[i+1]==='"'){field+='"';i++}
+   else{quoted=false;closed=true}
+  }else if(c===','){row.push(field);field='';closed=false}
+  else if(closed)throw Error('Unexpected text after a closing quote.')
+  else if(c==='"'){if(field)throw Error('Unexpected quote.');quoted=true}
+  else field+=c
+ }
+ if(quoted)throw Error('Missing closing quote.')
+ return row.concat(field)
+}
+function compare(a,b){
+ const result=[],x=new Set(a),y=new Set(b)
+ for(const [label,row] of [['Template',a],['Export',b]]){
+  const seen=new Set()
+  row.forEach((v,i)=>{
+   if(!v.trim())result.push(label+' blank at column '+(i+1))
+   else if(seen.has(v))result.push(label+' duplicate at column '+(i+1)+' / '+JSON.stringify(v))
+   seen.add(v)
+  })
+ }
+ for(const v of x)if(v.trim()&&!y.has(v))result.push('Missing / '+JSON.stringify(v))
+ for(const v of y)if(v.trim()&&!x.has(v))result.push('Unexpected / '+JSON.stringify(v))
+ if(!result.length&&a.some((v,i)=>b[i]!==v))result.push('Same names in a different order.')
+ return result.join('\n')||'Exact match across '+a.length+' columns.'
+}
+const el=id=>document.getElementById(id)
+function run(){try{el('output').textContent=compare(parse(el('expected').value),parse(el('actual').value))}catch(e){el('output').textContent=e.message}}
+el('check').onclick=run
+el('demo').onclick=()=>{el('expected').value='order_id,date,total';el('actual').value='order_id,date,date,amount';run()}
+el('clear').onclick=()=>{el('expected').value=el('actual').value='';el('output').textContent='Ready for two headers.'}
+</script></body></html>

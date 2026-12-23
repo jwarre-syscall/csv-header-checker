@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash flow runway calculator | Mountain</title>
+<meta name="description" content="Estimate how long available cash lasts with monthly receipts and expenses. Compare a baseline against a lower revenue scenario and protect a cash reserve.">
+<link rel="canonical" href="https://jwarre-syscall.github.io/csv-header-checker/runway.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://167.114.145.65; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f34;font:17px/1.5 system-ui}main{max-width:900px;margin:auto;padding:clamp(20px,5vw,56px) 5%}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b6cac3;padding-bottom:17px}b{font-size:13px;letter-spacing:.16em;color:#01685f}h1{font:clamp(35px,6.5vw,62px)/1.03 Georgia;margin:28px 0 14px;max-width:740px;letter-spacing:-.025em}p{max-width:70ch}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 18px}label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:650;min-width:0}.wide{grid-column:1/-1}input,textarea{width:100%;padding:13px;border:1px solid #819b93;border-radius:7px;font:16px/1.45 monospace;color:inherit}textarea{resize:vertical}button{background:#105b52;color:white;font:inherit;cursor:pointer;border:0;border-radius:6px;padding:10px 16px}button+button{background:#dbe8df;color:#143831}button:hover{background:#17393c;color:white}:focus-visible{outline:3px solid #ae4a17;outline-offset:3px}pre{border-left:4px solid #cf7436;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;font:16px/1.65 monospace;margin:22px 0}a{color:#00635c;text-underline-offset:3px}footer{border-top:1px solid #b6cac3;margin-top:35px;padding-top:16px}small,footer,nav,.hint,header a{font-size:15px}nav{column-gap:20px}small,.hint{color:#425c5c}@media(max-width:625px){.fields{grid-template-columns:1fr}.actions{gap:7px}button{padding:10px;font-size:15px}pre{font-size:14px}}</style>
+</head><body><main>
+<header><b>MOUNTAIN &nbsp; / &nbsp; PLANNING TOOLS</b><a href="./">CSV header checker</a></header>
+<h1>Cash flow runway calculator</h1>
+<p>Find out when your available cash reaches a chosen reserve. Compare your current monthly cash flow with a drop in receipts.</p>
+<small>Runs in this browser. No uploads or saved entries.</small>
+<div class="fields">
+<label>Opening cash · USD<input id="f0" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 12500"></label>
+<label>Reserve to keep · USD<input id="f1" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 2500"></label>
+<label>Monthly cash received · USD<input id="f2" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 4000"></label>
+<label>Monthly cash paid out · USD<input id="f3" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 5000"></label>
+<label>Drop in monthly receipts · %<input id="f4" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 25"></label>
+</div>
+<div class="actions"><button id="run">Estimate runway</button><button id="demo">Try example</button><button id="clear">Clear</button></div>
+<pre id="output" aria-live="polite">Enter values or try the example.</pre>
+<p class="hint">Runway equals cash above the reserve divided by monthly net outflow. The calculation assumes a constant pace of receipts and payments. Exact due dates, seasonal changes and future costs can change the result.</p>
+<footer><nav aria-label="Other tools"><a href="duplicates.html">CSV duplicate finder</a> <a href="columns.html">CSV column comparison</a> <a href="hourly.html">Freelance hourly rate calculator</a></nav>
+<p>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=runway" rel="noreferrer">Mountain’s guide and examples</a> on Payhip</p><p style="font-size:14px">Anonymous page and guide-click counts include a broad referral category. No cookies or form entries are sent. Do Not Track and Global Privacy Control are respected.</p>
+<script>
+(()=>{
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return
+ let host=''
+ try{host=new URL(document.referrer).hostname}catch{}
+ const kind=!host?'direct':host===location.hostname?'internal':/(^|\.)(google|bing|duckduckgo|yahoo)\./.test(host)?'search':/(^|\.)(pinterest|reddit|facebook|linkedin)\./.test(host)?'social':'other'
+ const send=event=>fetch('https://167.114.145.65/mountain/runway/'+event+'/'+kind,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ const view=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',view);send('view')}}
+ document.addEventListener('visibilitychange',view);view()
+ document.querySelectorAll('a[href^="https://payhip.com/"]').forEach(a=>a.addEventListener('click',()=>send('guide')))
+})()
+</script></footer></main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), val=i=>el('f'+i).value
+const demo=["12500","2500","4000","5000","25"]
+const labels=["Opening cash · USD","Reserve to keep · USD","Monthly cash received · USD","Monthly cash paid out · USD","Drop in monthly receipts · %"]
+function number(i,min=0,max=1000000000){
+ const raw=val(i).trim()
+ if(!/^\d+(?:\.\d{1,2})?$/.test(raw)||+raw<min||+raw>max)
+  throw Error(labels[i]+' · enter a number from '+min+' to '+max+' with at most two decimal places.')
+ return +raw
+}
+const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})
+
+function calculate(){
+ const start=number(0),reserve=number(1),income=number(2),cost=number(3),drop=number(4,0,100)
+ function scenario(receipts){
+  const net=receipts-cost
+  const msg=start<reserve?'Already below reserve':net>=0?'No depletion at this pace':((start-reserve)/-net).toFixed(2)+' months to reserve'
+  return msg+'\nMonthly change '+usd(net)+' · projected cash after 3 months '+usd(start+3*net)
+ }
+ return ['Baseline',scenario(income),'','Receipts down '+drop+'%',scenario(income*(1-drop/100))].join('\n')
+}
+function run(){
+ try{el('output').textContent=calculate()}
+ catch(e){el('output').textContent=e.message}
+}
+el('run').onclick=run
+el('demo').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value=v);run()}
+el('clear').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value='');el('output').textContent='Enter values or try the example.';el('f0').focus()}
+demo.forEach((v,i)=>el('f'+i).oninput=()=>el('output').textContent='Ready to update.')
+</script></body></html>

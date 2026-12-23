@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance hourly rate calculator | Mountain</title>
+<meta name="description" content="Estimate a freelance hourly rate based on annual income, business expenses, weeks worked and billable hours. See what extra revisions do to your effective rate.">
+<link rel="canonical" href="https://jwarre-syscall.github.io/csv-header-checker/hourly.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://167.114.145.65; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f34;font:17px/1.5 system-ui}main{max-width:900px;margin:auto;padding:clamp(20px,5vw,56px) 5%}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b6cac3;padding-bottom:17px}b{font-size:13px;letter-spacing:.16em;color:#01685f}h1{font:clamp(35px,6.5vw,62px)/1.03 Georgia;margin:28px 0 14px;max-width:740px;letter-spacing:-.025em}p{max-width:70ch}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 18px}label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:650;min-width:0}.wide{grid-column:1/-1}input,textarea{width:100%;padding:13px;border:1px solid #819b93;border-radius:7px;font:16px/1.45 monospace;color:inherit}textarea{resize:vertical}button{background:#105b52;color:white;font:inherit;cursor:pointer;border:0;border-radius:6px;padding:10px 16px}button+button{background:#dbe8df;color:#143831}button:hover{background:#17393c;color:white}:focus-visible{outline:3px solid #ae4a17;outline-offset:3px}pre{border-left:4px solid #cf7436;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;font:16px/1.65 monospace;margin:22px 0}a{color:#00635c;text-underline-offset:3px}footer{border-top:1px solid #b6cac3;margin-top:35px;padding-top:16px}small,footer,nav,.hint,header a{font-size:15px}nav{column-gap:20px}small,.hint{color:#425c5c}@media(max-width:625px){.fields{grid-template-columns:1fr}.actions{gap:7px}button{padding:10px;font-size:15px}pre{font-size:14px}}</style>
+</head><body><main>
+<header><b>MOUNTAIN &nbsp; / &nbsp; PLANNING TOOLS</b><a href="./">CSV header checker</a></header>
+<h1>Freelance hourly rate calculator</h1>
+<p>Translate your yearly target into an hourly rate. Then see how a fixed quote changes when revisions take longer than expected.</p>
+<small>Runs in this browser. No uploads or saved entries.</small>
+<div class="fields">
+<label>Annual income goal before tax · USD<input id="f0" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 60000"></label>
+<label>Annual business costs · USD<input id="f1" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 9000"></label>
+<label>Working weeks per year<input id="f2" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 46"></label>
+<label>Billable hours per week<input id="f3" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 30"></label>
+<label>Estimated project hours<input id="f4" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 12"></label>
+<label>Extra revision hours<input id="f5" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 3"></label>
+</div>
+<div class="actions"><button id="run">Calculate rate</button><button id="demo">Try example</button><button id="clear">Clear</button></div>
+<pre id="output" aria-live="polite">Enter values or try the example.</pre>
+<p class="hint">The hourly target equals income plus business costs divided by annual billable hours. Only count hours you can invoice. The fixed quote excludes extra revision hours, taxes and payment fees.</p>
+<footer><nav aria-label="Other tools"><a href="duplicates.html">CSV duplicate finder</a> <a href="columns.html">CSV column comparison</a> <a href="runway.html">Cash flow runway calculator</a></nav>
+<p>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hourly" rel="noreferrer">Mountain’s guide and examples</a> on Payhip</p><p style="font-size:14px">Anonymous page and guide-click counts include a broad referral category. No cookies or form entries are sent. Do Not Track and Global Privacy Control are respected.</p>
+<script>
+(()=>{
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return
+ let host=''
+ try{host=new URL(document.referrer).hostname}catch{}
+ const kind=!host?'direct':host===location.hostname?'internal':/(^|\.)(google|bing|duckduckgo|yahoo)\./.test(host)?'search':/(^|\.)(pinterest|reddit|facebook|linkedin)\./.test(host)?'social':'other'
+ const send=event=>fetch('https://167.114.145.65/mountain/hourly/'+event+'/'+kind,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ const view=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',view);send('view')}}
+ document.addEventListener('visibilitychange',view);view()
+ document.querySelectorAll('a[href^="https://payhip.com/"]').forEach(a=>a.addEventListener('click',()=>send('guide')))
+})()
+</script></footer></main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), val=i=>el('f'+i).value
+const demo=["60000","9000","46","30","12","3"]
+const labels=["Annual income goal before tax · USD","Annual business costs · USD","Working weeks per year","Billable hours per week","Estimated project hours","Extra revision hours"]
+function number(i,min=0,max=1000000000){
+ const raw=val(i).trim()
+ if(!/^\d+(?:\.\d{1,2})?$/.test(raw)||+raw<min||+raw>max)
+  throw Error(labels[i]+' · enter a number from '+min+' to '+max+' with at most two decimal places.')
+ return +raw
+}
+const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})
+
+function calculate(){
+ const total=number(0)+number(1),hours=number(2,0.01,52)*number(3,0.01,168)
+ const estimate=number(4,0.01,100000),actual=estimate+number(5,0,100000)
+ const rate=total/hours,quote=rate*estimate
+ return [usd(rate)+' per billable hour',hours.toLocaleString('en-US',{maximumFractionDigits:4})+' billable hours per year · '+usd(total)+' gross target',
+  'Fixed quote · '+usd(quote),'Effective rate with revisions · '+usd(quote/actual)+'/hour',
+  'Quote including revisions at target rate · '+usd(rate*actual)].join('\n')
+}
+function run(){
+ try{el('output').textContent=calculate()}
+ catch(e){el('output').textContent=e.message}
+}
+el('run').onclick=run
+el('demo').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value=v);run()}
+el('clear').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value='');el('output').textContent='Enter values or try the example.';el('f0').focus()}
+demo.forEach((v,i)=>el('f'+i).oninput=()=>el('output').textContent='Ready to update.')
+</script></body></html>

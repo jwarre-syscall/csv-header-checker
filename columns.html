@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV column comparison | Mountain</title>
+<meta name="description" content="Compare values across two CSV columns. Spot missing IDs, unexpected entries and changes in frequency even if the rows were sorted differently.">
+<link rel="canonical" href="https://jwarre-syscall.github.io/csv-header-checker/columns.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://167.114.145.65; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f34;font:17px/1.5 system-ui}main{max-width:900px;margin:auto;padding:clamp(20px,5vw,56px) 5%}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b6cac3;padding-bottom:17px}b{font-size:13px;letter-spacing:.16em;color:#01685f}h1{font:clamp(35px,6.5vw,62px)/1.03 Georgia;margin:28px 0 14px;max-width:740px;letter-spacing:-.025em}p{max-width:70ch}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 18px}label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:650;min-width:0}.wide{grid-column:1/-1}input,textarea{width:100%;padding:13px;border:1px solid #819b93;border-radius:7px;font:16px/1.45 monospace;color:inherit}textarea{resize:vertical}button{background:#105b52;color:white;font:inherit;cursor:pointer;border:0;border-radius:6px;padding:10px 16px}button+button{background:#dbe8df;color:#143831}button:hover{background:#17393c;color:white}:focus-visible{outline:3px solid #ae4a17;outline-offset:3px}pre{border-left:4px solid #cf7436;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;font:16px/1.65 monospace;margin:22px 0}a{color:#00635c;text-underline-offset:3px}footer{border-top:1px solid #b6cac3;margin-top:35px;padding-top:16px}small,footer,nav,.hint,header a{font-size:15px}nav{column-gap:20px}small,.hint{color:#425c5c}@media(max-width:625px){.fields{grid-template-columns:1fr}.actions{gap:7px}button{padding:10px;font-size:15px}pre{font-size:14px}}</style>
+</head><body><main>
+<header><b>MOUNTAIN &nbsp; / &nbsp; DATA TOOLS</b><a href="./">CSV header checker</a></header>
+<h1>CSV column comparison</h1>
+<p>Compare the values in two exports regardless of row order. Paste a header and data in each box, then choose a column in each file.</p>
+<small>Runs in this browser. No uploads or saved entries.</small>
+<div class="fields">
+<label>First CSV<textarea id="f0" rows="5" spellcheck="false" maxlength="500000" autocomplete="off" placeholder="order_id,item&#10;100,Pen&#10;101,Book&#10;101,Pen&#10;103,Tape"></textarea></label>
+<label>Second CSV<textarea id="f1" rows="5" spellcheck="false" maxlength="500000" autocomplete="off" placeholder="item,reference&#10;Pen,100&#10;Book,101&#10;Rule,104"></textarea></label>
+<label>First column number<input id="f2" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 1"></label>
+<label>Second column number<input id="f3" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="e.g. 2"></label>
+</div>
+<div class="actions"><button id="run">Compare values</button><button id="demo">Try example</button><button id="clear">Clear</button></div>
+<pre id="output" aria-live="polite">Enter values or try the example.</pre>
+<p class="hint">Columns start at 1. Blank values are counted separately. Values are matched exactly, so 001 and 1 differ. Repeated values count each time. Use up to 10,000 data records, 256 columns and 500,000 characters per CSV. Quoted commas, escaped quotes and multiline fields are supported.</p>
+<footer><nav aria-label="Other tools"><a href="duplicates.html">CSV duplicate finder</a> <a href="hourly.html">Freelance hourly rate calculator</a> <a href="runway.html">Cash flow runway calculator</a></nav>
+<p>Further reading · <a href="https://payhip.com/YellowMountain/blog/news/free-csv-checker-and-practical-examples-for-cash-flow-and-freelance-quotes?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=columns" rel="noreferrer">Mountain’s guide and examples</a> on Payhip</p><p style="font-size:14px">Anonymous page and guide-click counts include a broad referral category. No cookies or form entries are sent. Do Not Track and Global Privacy Control are respected.</p>
+<script>
+(()=>{
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return
+ let host=''
+ try{host=new URL(document.referrer).hostname}catch{}
+ const kind=!host?'direct':host===location.hostname?'internal':/(^|\.)(google|bing|duckduckgo|yahoo)\./.test(host)?'search':/(^|\.)(pinterest|reddit|facebook|linkedin)\./.test(host)?'social':'other'
+ const send=event=>fetch('https://167.114.145.65/mountain/columns/'+event+'/'+kind,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ const view=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',view);send('view')}}
+ document.addEventListener('visibilitychange',view);view()
+ document.querySelectorAll('a[href^="https://payhip.com/"]').forEach(a=>a.addEventListener('click',()=>send('guide')))
+})()
+</script></footer></main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), val=i=>el('f'+i).value
+const demo=["order_id,item\n100,Pen\n101,Book\n101,Pen\n103,Tape","item,reference\nPen,100\nBook,101\nRule,104","1","2"]
+const labels=["First CSV","Second CSV","First column number","Second column number"]
+function number(i,min=0,max=1000000000){
+ const raw=val(i).trim()
+ if(!/^\d+(?:\.\d{1,2})?$/.test(raw)||+raw<min||+raw>max)
+  throw Error(labels[i]+' · enter a number from '+min+' to '+max+' with at most two decimal places.')
+ return +raw
+}
+
+function parse(text){
+ text=text.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n').replace(/\n$/,'')
+ if(!text.trim())throw Error('Paste a CSV including the header and at least one data row.')
+ const rows=[]
+ let field='', row=[], quoted=false, closed=false
+ for(const ch of text+'\n'){
+  if(quoted){
+   if(ch==='"'){closed=true;quoted=false}else field+=ch
+  }else if(ch===','||ch==='\n'){
+   row.push(field)
+   field='';closed=false
+   if(row.length>256) throw Error('Use at most 256 columns.')
+   if(ch==='\n'){
+    if(rows.length>10000)throw Error('Use at most 10,000 data rows.')
+    if(rows.length && row.length!==rows[0].length)throw Error('Check the number of fields in record '+(rows.length+1)+'.')
+    rows.push(row);row=[]
+   }
+  }else if(ch==='"'&&(closed||!field)){
+   if(closed)field+='"'
+   quoted=true;closed=false
+  }else if(closed||ch==='"')throw Error('Check quotes in record '+(rows.length+1)+'.')
+  else field+=ch
+ }
+ if(quoted) throw Error('Close the final quoted field.')
+ if(rows.length<2)throw Error('Include the header and at least one data row.')
+ return rows
+}
+function col(rows,index){
+ const n=number(index,1,rows[0].length)
+ if(!Number.isInteger(n))throw Error('Column numbers must be whole numbers.')
+ return n-1
+}
+function sample(v){
+ return JSON.stringify(v.length>64?v.slice(0,64)+'…':v)
+}
+
+
+function calculate(){
+ const counts=new Map(),blank=[0,0],names=[]
+ for(const i of [0,1]){
+  const rows=parse(val(i)),n=col(rows,i+2)
+  names.push(sample(rows[0][n]))
+  for(const row of rows.slice(1)){
+   const v=row[n]
+   if(!v.trim()){blank[i]++;continue}
+   if(!counts.has(v))counts.set(v,[0,0])
+   counts.get(v)[i]++
+  }
+ }
+ let both=0,first=0,second=0,changed=0
+ const diff=[]
+ for(const [v,[x,y]] of counts){
+  if(!y) first++
+  else if(!x) second++
+  else{both++;if(x!==y) changed++}
+  if(x!==y&&diff.length<25)diff.push(sample(v)+' · '+x+' → '+y)
+ }
+ return [names.join(' → '),both+' shared values · '+first+' only in first · '+second+' only in second',
+  changed+' shared values with different counts · blanks '+blank.join(' → '),
+  first+second+changed?'Differences by count · first 25':'Nonblank value counts match.',...diff].join('\n')
+}
+function run(){
+ try{el('output').textContent=calculate()}
+ catch(e){el('output').textContent=e.message}
+}
+el('run').onclick=run
+el('demo').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value=v);run()}
+el('clear').onclick=()=>{demo.forEach((v,i)=>el('f'+i).value='');el('output').textContent='Enter values or try the example.';el('f0').focus()}
+demo.forEach((v,i)=>el('f'+i).oninput=()=>el('output').textContent='Ready to update.')
+</script></body></html>

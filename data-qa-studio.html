@@ -37,7 +37,15 @@
 #watch summary{cursor:pointer;font-weight:600;padding:13px 0}#watch p{margin:0 0 12px}#watch a{display:inline-block;padding:9px 0}
 </style></head>
 <body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#check">Check my CSV</a><a href="#edition">Offline edition &middot; $9</a><a href="#watch">Watch examples</a></nav>
-<main><header><small>FIELD GUIDE / DATA &amp; QA / 01</small><h1>Free CSV duplicate checker and Studio demo</h1><p>Check your CSV locally for repeated rows, extra spaces and leading zeros. Try four free cases, including Shopify-style order exports.</p></header><section id="check" aria-labelledby="liteTitle">
+<main><header><small>FIELD GUIDE / DATA &amp; QA / 01</small><h1>Find duplicate orders in a CSV file</h1><p>Check your CSV locally for repeated rows, extra spaces and leading zeros. Try four free cases, including Shopify-style order exports.</p></header><section aria-labelledby="order118" style="background:white;padding:1.3em;border-radius:1em">
+<small>60 SECOND EXERCISE</small><h2 id="order118">Which order repeats?</h2>
+<p>One customer can place two orders. Compare the order IDs before deleting a row.</p>
+<pre style="overflow:auto">Order ID   Customer   Total
+0078       Sam        $24
+0079       Sam        $24
+0078       Sam        $24</pre>
+<details><summary>Show the duplicate and why it matters</summary><p>0078 appears twice. Compare both lines with the original order before removing one. Keep 0079 even though the amount and customer match. Import IDs as text to preserve the zeros.</p></details>
+<p><a href="#orders">Try the interactive order checker</a> · <a href="#edition">Compare the free checker and $9 offline tools</a></p></section><section id="check" aria-labelledby="liteTitle">
 <span class="targets" id="shopify"></span><span class="targets" id="orders"></span><span class="targets" id="inventory"></span><span class="targets" id="invoices"></span>
 <small>FREE / CSV PREVIEW</small>
 <h2 id="liteTitle">Spot a repeat before you delete it.</h2>

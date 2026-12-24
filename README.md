@@ -1,5 +1,7 @@
 # Mountain CSV checker
 
+[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fhnfablpgpoegnplknknneeagbjcbbgp) · [Product Hunt](https://www.producthunt.com/products/mountain-csv-checker?launch=mountain-csv-checker)
+
 [Check a file](https://jwarre-syscall.github.io/csv-header-checker/data-qa-studio.html#check) · [Compare column names](https://jwarre-syscall.github.io/csv-header-checker/) · [Free tool library](https://jwarre-syscall.github.io/csv-header-checker/library.html)
 
 Try a CSV cleanup exercise in the browser. No sign-in or software installation. Start with a fictional export, or choose a small file and inspect matches before changing the original.

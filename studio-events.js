@@ -6,7 +6,7 @@
  const kind=!host?'direct':host===location.hostname?'internal':/(^|\.)(google|bing|duckduckgo|yahoo)\./.test(host)?'search':/(^|\.)(pinterest|reddit|facebook|linkedin)\./.test(host)?'social':'other'
  const variant=Math.random()<0.5?'A':'B'
  const send=event=>fetch('https://167.114.145.65/mountain/'+page+'/'+event+'/'+kind,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
- if(variant==='B')link.textContent='Get all three offline tools for $9 USD on itch.io'
+ if(variant==='B')link.textContent='Check CSVs offline with Data & QA Studio · $9 USD on itch.io'
  link.addEventListener('click',()=>send('product'+variant),{once:true})
  function interact(e){
   if((e.source!==demo.contentWindow&&e.source!==document.getElementById('lite')?.contentWindow)||e.data!=='sample-use'||document.visibilityState!=='visible')return

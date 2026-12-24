@@ -9,7 +9,7 @@
  if(variant==='B')link.textContent='Get all three offline tools for $9 USD on itch.io'
  link.addEventListener('click',()=>send('product'+variant),{once:true})
  function interact(e){
-  if(e.source!==demo.contentWindow||e.data!=='sample-use'||document.visibilityState!=='visible')return
+  if((e.source!==demo.contentWindow&&e.source!==document.getElementById('lite')?.contentWindow)||e.data!=='sample-use'||document.visibilityState!=='visible')return
   window.removeEventListener('message',interact)
   send('use'+variant)
  }
@@ -20,4 +20,33 @@
   send('view');send('show'+variant)
  }
  document.addEventListener('visibilitychange',view);view()
+})();
+
+(()=>{
+ const lite=document.getElementById('lite')
+ if(!lite||!lite.contentWindow)return
+ const tabs=[...document.querySelectorAll('#check .tabs a')]
+ const copy=document.getElementById('copyCase'),status=document.getElementById('copied')
+ let selected='orders'
+ function choose(hash){
+  if(!tabs.some(a=>a.hash===hash))return
+  selected=hash.slice(1)
+  for(const a of tabs)a.setAttribute('aria-current',String(a.hash===hash))
+  lite.classList.remove('open')
+  lite.contentWindow.postMessage(selected,'*')
+  status.textContent='Shares the example only. Your file stays private.'
+ }
+ function start(){choose(tabs.some(a=>a.hash===location.hash)?location.hash:'#orders')}
+ start();lite.addEventListener('load',start)
+ for(const a of tabs)a.addEventListener('click',()=>{if(a.hash===location.hash)choose(a.hash)})
+ window.addEventListener('hashchange',()=>choose(location.hash))
+ window.addEventListener('message',e=>{
+  if(e.source===lite.contentWindow&&e.data==='sample-use')lite.classList.add('open')
+  if(e.source===lite.contentWindow&&e.data==='collapsed')lite.classList.remove('open')
+ })
+ copy.onclick=async()=>{
+  const url='https://jwarre-syscall.github.io/csv-header-checker/data-qa-studio.html#'+selected
+  try{await navigator.clipboard.writeText(url);status.textContent='Practice link copied.'}
+  catch{status.textContent=url}
+ }
 })()

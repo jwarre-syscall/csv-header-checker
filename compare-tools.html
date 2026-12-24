@@ -10,9 +10,163 @@
 #edition .proof{margin:22px 0}
 #edition .proof a{display:block}
 #edition .proof p{margin:7px 0;font-size:14px}
+
+#check{scroll-margin-top:12px}
+#check iframe{width:100%;display:block;height:425px;background:white}
+#check iframe.open{height:760px}
+#check .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#check button,#check .tabs a{font:600 15px system-ui;color:#12473e;border:1px solid #90ada3;background:transparent;display:inline-flex;align-items:center;padding:10px 14px;min-height:44px;border-radius:24px;cursor:pointer;text-decoration:none}
+#check .tabs a[aria-current=true]{background:#153833;color:#fff}
+#check .twins{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:20px 0}
+#check .twins div{padding:18px;background:#e3ecdc;border-radius:14px}
+#check .twins div:last-child{background:#fae2b5}
+#check p{margin:6px 0}
+#check summary{cursor:pointer;padding:12px 0}
+#check h2{font:600 clamp(27px,4.5vw,42px)/1.14 Georgia;margin:8px 0}
+#check .privacy{color:#2e544c;font-size:14px}
+#check button:focus-visible{outline:3px solid #cf730d}
+#check .share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px}
+#check #copied{overflow-wrap:anywhere}
+#check .targets{display:block;position:relative;top:-6px;height:0}
+@media(max-width:590px){#check iframe{height:525px}#check iframe.open{height:960px}#check .twins{grid-template-columns:1fr}#check button,#check .tabs a{font-size:14px;padding:8px 10px}}
 </style></head>
-<body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#demo">Try sample</a><a href="#edition">Offline edition &middot; $9</a></nav>
-<main><header><small>FIELD GUIDE / DATA &amp; QA / 05</small><h1>Compare free CSV checks, offline workbooks and QA tools</h1><p>Choose between a quick header check, a playtest log and a data cleaning or localization workflow. See what each tool handles before buying.</p></header>
+<body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#check">Check my CSV</a><a href="#edition">Offline edition &middot; $9</a></nav>
+<main><header><small>FIELD GUIDE / DATA &amp; QA / 05</small><h1>Compare free CSV checks, offline workbooks and QA tools</h1><p>Choose between a quick header check, a playtest log and a data cleaning or localization workflow. See what each tool handles before buying.</p></header><section id="check" aria-labelledby="liteTitle">
+<span class="targets" id="orders"></span><span class="targets" id="inventory"></span><span class="targets" id="invoices"></span>
+<small>FREE / CSV PREVIEW</small>
+<h2 id="liteTitle">Spot a repeat before you delete it.</h2>
+<p>Choose your own file or solve a practice case. Compare complete rows, including quoted fields and IDs with leading zeros.</p>
+<div class="tabs" aria-label="Practice cases"><a href="#orders">Orders</a><a href="#inventory">Inventory</a><a href="#invoices">Invoices</a></div>
+<iframe id="lite" sandbox="allow-scripts" title="Private CSV checker and practice cases" srcdoc='&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;color:#123b3b;background:white;font:16px/1.45 system-ui;overflow-wrap:anywhere}
+main{padding:clamp(12px,3vw,24px)}p{margin:8px 0}h2{margin:0;font:600 25px/1.15 Georgia}button,.pick{display:inline-flex;align-items:center;justify-content:center;color:inherit;border:1px solid #a1bab2;background:#fff;min-height:44px;padding:8px 13px;font:600 15px system-ui;border-radius:9px;cursor:pointer}button:hover{background:#edf6ed}
+.pick{background:#104d43;color:white;position:relative;overflow:hidden;flex-grow:1}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick:focus-within,:focus-visible{outline:3px solid #dc770b;outline-offset:2px}
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#intro{background:#f6f3e9;padding:16px;border-radius:10px;margin-top:15px}
+label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+input[type=checkbox]{accent-color:#075c52;width:20px;height:20px}
+#totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}#totals div{border-radius:10px;padding:10px;font-size:14px;background:#edf6ef}
+#totals div:nth-child(2){background:#fff0d3}strong{display:block;font:600 26px Georgia}
+small{font-size:14px}#status{color:#9d3d14}#table{overflow:auto;max-height:290px;border:1px solid #c4d4d0;border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d6dfdc;padding:8px;text-align:left;vertical-align:top;white-space:pre-wrap;min-width:70px}td:not(:first-child){font:14px/1.4 monospace;min-width:115px}thead{position:sticky;top:0;background:#153833;color:white}tr.repeat{background:#fff2d9}#warnings{font-size:14px}#answer{font-weight:600}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+&lt;div class=&quot;flex&quot;&gt;&lt;label class=&quot;pick&quot;&gt;Choose a CSV on this device&lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.csv,text/csv&quot; aria-label=&quot;Choose a CSV on this device&quot;&gt;&lt;/label&gt;&lt;button id=&quot;clear&quot;&gt;Clear&lt;/button&gt;&lt;/div&gt;
+&lt;p&gt;&lt;small&gt;UTF-8 with a header and commas. Up to 500 data rows, 32 columns and 256 KiB. Your file stays in this tab.&lt;/small&gt;&lt;/p&gt;
+&lt;p role=&quot;alert&quot; id=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;intro&quot;&gt;&lt;h2 id=&quot;title&quot;&gt;&lt;/h2&gt;&lt;p id=&quot;question&quot;&gt;&lt;/p&gt;&lt;button id=&quot;reveal&quot;&gt;Check my answer&lt;/button&gt;&lt;p id=&quot;answer&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;div id=&quot;result&quot; hidden&gt;
+&lt;div class=&quot;flex&quot;&gt;&lt;label&gt;&lt;input id=&quot;trim&quot; type=&quot;checkbox&quot; checked&gt;Trim outer spaces&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;drop&quot; type=&quot;checkbox&quot; checked&gt;Hide exact repeats&lt;/label&gt;&lt;/div&gt;
+&lt;div id=&quot;totals&quot; role=&quot;status&quot;&gt;&lt;div&gt;&lt;strong id=&quot;before&quot;&gt;&lt;/strong&gt;Original rows&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;matches&quot;&gt;&lt;/strong&gt;Repeats&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;after&quot;&gt;&lt;/strong&gt;Preview rows&lt;/div&gt;&lt;/div&gt;
+&lt;p id=&quot;warnings&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;table&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Row comparison. Scroll for more.&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Row&lt;/th&gt;&lt;th&gt;Before&lt;/th&gt;&lt;th&gt;After&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;&lt;small id=&quot;note&quot;&gt;&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Review repeated rows before deleting anything. Separate transactions can be identical. Your original file is unchanged.&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/main&gt;&lt;script&gt;
+&#x27;use strict&#x27;
+const cases={
+orders:[&#x27;Shop orders&#x27;,&#x27;Which of the four lines is a repeat if each order lists each product once?&#x27;,&#x27;CSV row 4 repeats row 2 after trimming. Keep the Map line too. You have three lines and four units.&#x27;,&#x27;Order,Item,Qty,Destination\n0012,Mug,1,&quot;Boise, ID&quot;\n0012,Map,2,&quot;Boise, ID&quot;\n0012, Mug ,1,&quot;Boise, ID&quot;\n0013,Mug,1,&quot;Bend, OR&quot;&#x27;],
+inventory:[&#x27;Inventory count&#x27;,&#x27;Each SKU has one count per location. How many units are in stock across both locations?&#x27;,&#x27;CSV row 5 repeats row 3 after trimming. The total falls from 31 to 25 units. Keep both East and West counts.&#x27;,&#x27;SKU,Location,Units\n0042,East,8\n0042,West,6\n0043,East,2\n0042, West ,6\n0043,West,9&#x27;],
+invoices:[&#x27;Freelance invoices&#x27;,&#x27;Each service appears once per invoice. What should the two invoices total?&#x27;,&#x27;CSV rows 5 and 6 repeat rows 2 and 4 after trimming. Design, Hosting and Editing total $480.&#x27;,&#x27;Invoice,Service,USD\n0071,Design,350\n0071,Hosting,30\n0072,Editing,100\n0071, Design ,350\n0072,Editing,100&#x27;]
+}
+function parse(text){
+ if(text.includes(&#x27;\0&#x27;))throw Error(&#x27;Export this file as UTF-8 CSV first.&#x27;)
+ let list=[],row=[],s=&#x27;&#x27;,quoted=false,closed=false
+ function field(){if(row.length&gt;=32)throw Error(&#x27;This file exceeds 32 columns.&#x27;);row.push(s);s=&#x27;&#x27;;closed=false}
+ function line(){
+  field()
+  if(list.length&gt;=501)throw Error(&#x27;Select a sample with 500 data rows or fewer.&#x27;)
+  if(list.length&amp;&amp;row.length!==list[0].length)throw Error(&#x27;Data row &#x27;+list.length+&#x27; has &#x27;+row.length+&#x27; fields. Expected &#x27;+list[0].length+&#x27;. Check commas or blank lines.&#x27;)
+  list.push(row);row=[]
+ }
+ for(let i=0;i&lt;text.length;i++){
+  const c=text[i]
+  if(quoted){if(c!==&#x27;&quot;&#x27;)s+=c;else if(text[i+1]===&#x27;&quot;&#x27;){s+=&#x27;&quot;&#x27;;i++}else{quoted=false;closed=true}}
+  else if(c===&#x27;,&#x27;)field()
+  else if(c===&#x27;\n&#x27;||c===&#x27;\r&#x27;){line();if(c===&#x27;\r&#x27;&amp;&amp;text[i+1]===&#x27;\n&#x27;)i++}
+  else if(closed)throw Error(&#x27;Unexpected text after a closing quote.&#x27;)
+  else if(c===&#x27;&quot;&#x27;){if(s)throw Error(&#x27;Quote inside an unquoted field.&#x27;);quoted=true}
+  else s+=c
+ }
+ if(quoted)throw Error(&#x27;A quoted field is missing its closing quote.&#x27;)
+ if(row.length||s||closed)line()
+ if(list.length&lt;2)throw Error(&#x27;Include a header and at least one data row.&#x27;)
+ const headers=list.shift().map(x=&gt;x.trim())
+ if(headers.length===1&amp;&amp;/[;\t]/.test(headers[0]))throw Error(&#x27;Export with commas between fields.&#x27;)
+ if(headers.includes(&#x27;&#x27;)||new Set(headers).size!==headers.length)throw Error(&#x27;Use unique, nonempty column headings.&#x27;)
+ return {headers,list}
+}
+function inspect(list,trim,drop){
+ let seen=new Map(),zeros=0,risks=0,spaces=0,duplicates=0
+ const lines=list.map((row,i)=&gt;{
+  const clean=row.map(v=&gt;{const t=v.trim();if(t!==v)spaces++;if(/^0\d/.test(t))zeros++;if(/^[=+\-@]/.test(t))risks++;return trim?t:v})
+  const key=JSON.stringify(clean),prior=seen.get(key)
+  if(prior)duplicates++;else seen.set(key,i+2)
+  return {num:i+2,row,clean,prior}
+ })
+ return {lines,zeros,risks,spaces,duplicates,kept:lines.length-(drop?duplicates:0)}
+}
+const $=id=&gt;document.getElementById(id)
+let current=null,ticket=0
+function erase(){
+ ticket++;current=null;$(&#x27;file&#x27;).value=&#x27;&#x27;;$(&#x27;rows&#x27;).replaceChildren();$(&#x27;status&#x27;).textContent=&#x27;&#x27;
+ $(&#x27;intro&#x27;).hidden=$(&#x27;result&#x27;).hidden=true;$(&#x27;answer&#x27;).textContent=&#x27;&#x27;;$(&#x27;reveal&#x27;).hidden=false
+ $(&#x27;trim&#x27;).checked=$(&#x27;drop&#x27;).checked=true
+ for(const id of [&#x27;before&#x27;,&#x27;matches&#x27;,&#x27;after&#x27;,&#x27;warnings&#x27;,&#x27;note&#x27;])$(id).textContent=&#x27;&#x27;
+}
+function render(){
+ if(!current)return
+ const {list,headers}=current,drop=$(&#x27;drop&#x27;).checked
+ const {lines,zeros,risks,spaces,duplicates,kept}=inspect(list,$(&#x27;trim&#x27;).checked,drop)
+ $(&#x27;before&#x27;).textContent=list.length;$(&#x27;matches&#x27;).textContent=duplicates;$(&#x27;after&#x27;).textContent=kept
+ $(&#x27;warnings&#x27;).textContent=spaces+&#x27; fields with outer spaces. &#x27;+zeros+&#x27; values with leading zeros. &#x27;+risks+&#x27; possible formulas or signed numbers. &#x27;+(zeros?&#x27;Import identifiers as text. &#x27;:&#x27;&#x27;)+(risks?&#x27;Check before opening in a spreadsheet.&#x27;:&#x27;&#x27;)
+ $(&#x27;rows&#x27;).replaceChildren()
+ const format=row=&gt;row.map(x=&gt;JSON.stringify(x)).join(&#x27; · &#x27;)
+ const view=lines.slice().sort((a,b)=&gt;Number(!!b.prior)-Number(!!a.prior)).slice(0,25)
+ for(const {num,row,clean,prior} of view){
+  const tr=document.createElement(&#x27;tr&#x27;)
+  if(prior)tr.className=&#x27;repeat&#x27;
+  for(const value of [String(num),format(row),prior&amp;&amp;drop?&#x27;Hidden · matches row &#x27;+prior:format(clean)]){
+   const td=document.createElement(&#x27;td&#x27;);td.textContent=value;tr.append(td)
+  }
+  $(&#x27;rows&#x27;).append(tr)
+ }
+ $(&#x27;note&#x27;).textContent=&#x27;Column order • &#x27;+headers.join(&#x27; · &#x27;)+&#x27;. Showing &#x27;+view.length+&#x27; of &#x27;+list.length+&#x27; rows with repeats first. The header is row 1.&#x27;
+ $(&#x27;result&#x27;).hidden=false
+}
+const originSite=&#x27;https://jwarre-syscall.github.io&#x27;
+function use(){parent.postMessage(&#x27;sample-use&#x27;,originSite)}
+function sample(id){
+ if(!Object.hasOwn(cases,id))return
+ erase()
+ const [title,question,answer,csv]=cases[id]
+ $(&#x27;title&#x27;).textContent=title;$(&#x27;question&#x27;).textContent=question;$(&#x27;intro&#x27;).hidden=false
+ $(&#x27;reveal&#x27;).onclick=()=&gt;{current=parse(csv);$(&#x27;answer&#x27;).textContent=answer;$(&#x27;reveal&#x27;).hidden=true;render();use()}
+}
+$(&#x27;clear&#x27;).onclick=()=&gt;{erase();parent.postMessage(&#x27;collapsed&#x27;,originSite);$(&#x27;status&#x27;).textContent=&#x27;Cleared. Choose another CSV or an example.&#x27;}
+$(&#x27;file&#x27;).onchange=async()=&gt;{
+ const f=$(&#x27;file&#x27;).files[0];if(!f)return
+ erase();const thisTicket=ticket
+ if(f.size&gt;262144){$(&#x27;status&#x27;).textContent=&#x27;Choose a file up to 256 KiB.&#x27;;return}
+ try{
+  const buffer=await f.arrayBuffer()
+  if(thisTicket!==ticket)return
+  current=parse(new TextDecoder(&#x27;utf-8&#x27;,{fatal:true}).decode(buffer))
+  render();use()
+ }catch(e){if(thisTicket===ticket)$(&#x27;status&#x27;).textContent=e.constructor===Error?e.message:&#x27;Cannot read file. Select a UTF-8 CSV.&#x27;}
+}
+$(&#x27;trim&#x27;).onchange=$(&#x27;drop&#x27;).onchange=render
+window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===parent&amp;&amp;typeof e.data===&#x27;string&#x27;)sample(e.data)})
+sample(&#x27;orders&#x27;)
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+'></iframe>
+<noscript>Enable JavaScript for the interactive checker. The exercise ZIP below works without it.</noscript>
+<div class="share"><button type="button" id="copyCase">Copy practice link</button><span id="copied" role="status">Shares the example only. Your file stays private.</span></div>
+<p class="privacy">No account needed. File processing runs locally in an isolated frame with network access blocked. Selecting another example clears the preview. The site can count a button action, without the filename, rows or results.</p>
+<div class="twins"><div><b>Free browser preview</b><p>See up to 25 rows with repeats first. Check the effect of trimming spaces and hiding exact matches across 500 rows.</p></div><div><b>Studio · $9 USD once</b><p>Export a cleaned copy, an audit log and a session you can reopen. Work offline on up to 10,000 data rows within size limits.</p><a href="#edition">See the desktop app and limits</a></div></div>
+</section>
 <article id="workshop"><small>FREE CSV WORKSHOP</small>
 <h2>Which row should you delete?</h2>
 <p>This shop has one line per item in each order. A sync copied one line and added spaces. Find the extra row while keeping all four units.</p>
@@ -24,7 +178,7 @@
 <details><summary style="cursor:pointer;color:#ffdb87">Reveal the answer</summary>
 <p>Trim the spaces and remove only the second Mug line in order 0012. Keep both Maps and the Mug in order 0013. Three lines remain. Import the order IDs as text to keep their leading zeros.</p></details>
 <p style="margin-top:18px"><a style="color:white" download href="Mountain-CSV-Sample.zip">Download the free exercise and answer key (ZIP)</a></p>
-<p class="fine">Includes the original CSV, cleaned copy, audit log and instructions. No purchase required.</p></article><article><h2>What needs to change?</h2><p>Start with the smallest tool that answers the question. Keep your current workbook if it already does the job.</p></article><ol class="steps"><li><small>01</small><h2>One file, one question</h2><p>Use the free CSV checker to inspect headers and duplicate rows. Use the interactive Studio sample below to see how trimming changes a match.</p></li><li><small>02</small><h2>Several playtest sessions</h2><p>Use a tracker for attempts, completion rates and bug ownership. A single ticket export is useful for handing off one issue, while a workbook keeps the history together.</p></li><li><small>03</small><h2>Changes across files</h2><p>Choose the full Studio workflow to clean a copy of a UTF-8 CSV, compare translation revisions or export a QA report. The free sample uses built-in examples only.</p></li></ol>
+<p class="fine">Includes the original CSV, cleaned copy, audit log and instructions. No purchase required.</p></article><article><h2>What needs to change?</h2><p>Start with the smallest tool that answers the question. Keep your current workbook if it already does the job.</p></article><ol class="steps"><li><small>01</small><h2>One file, one question</h2><p>Use the free CSV checker to inspect headers and duplicate rows. Use the interactive Studio sample below to see how trimming changes a match.</p></li><li><small>02</small><h2>Several playtest sessions</h2><p>Use a tracker for attempts, completion rates and bug ownership. A single ticket export is useful for handing off one issue, while a workbook keeps the history together.</p></li><li><small>03</small><h2>Changes across files</h2><p>Choose the full Studio workflow to clean a copy of a UTF-8 CSV, compare translation revisions or export a QA report. The CSV preview accepts small files. The other practice tabs use sample data.</p></li></ol>
 <section id="demo"><h2>Try the example</h2><p>Start with <strong>any of the three tabs</strong>. The demo uses sample data only. No file upload or account required.</p>
 <iframe sandbox="allow-scripts" title="Mountain Studio interactive samples" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;title&gt;Mountain Data &amp;amp; QA Studio sample&lt;/title&gt;
 &lt;style&gt;*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:0;background:#f7f5ea;color:#133b3b}header{background:#092d32;color:#fff6df;padding:16px 5%;font-weight:700}small{display:block;letter-spacing:.16em;color:#88dfbd;font-size:11px}main{padding:18px 5%}nav{display:flex;gap:6px;flex-wrap:wrap}button{border:1px solid #145155;color:#074847;background:white;font:inherit;font-size:14px;font-weight:600;border-radius:7px;padding:8px;cursor:pointer}button[aria-pressed=true]{background:#145155;color:white}h2{font-size:20px;margin:16px 0 6px}label{display:inline-flex;align-items:center;margin-right:12px}input{accent-color:#145155;width:18px;height:18px}pre,output{display:block;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:white;border-radius:6px;line-height:1.65}output{background:#d4f5e8}p{font-size:14px;margin:10px 0}&lt;/style&gt;
@@ -57,9 +211,9 @@ document.onclick=e=&gt;{if(e.isTrusted&amp;&amp;e.target.matches(&#x27;input,but
 <a class="cta" id="getStudio" rel="noreferrer" href="https://mountaindigitaltools.itch.io/mountain-data-qa-studio">View Studio on itch.io &middot; $9 USD</a>
 <p class="fine">One-time purchase for one user. Includes all three tools and commercial client work. Share your reports and cleaned data. Redistribution of the software is prohibited.</p>
 <div class="proof"><a href="studio-clean.png"><img src="studio-clean.png" alt="CSV cleanup preview with changes and warnings" loading="lazy"></a><p>Inside the paid edition. Select the screenshot to enlarge it.</p></div>
-<details><summary>What changes from the free demo?</summary><p>The demo uses built-in examples. Studio works with your own files offline. You can export a clean CSV and audit log, compare two translation files or save a bug report.</p></details>
+<details><summary>What changes from the free demo?</summary><p>The free CSV checker previews small files in the browser. Studio processes larger files offline and adds export tools. You can export a clean CSV and audit log, compare two translation files or save a bug report.</p></details>
 <details><summary>Will my files work?</summary><p>Use UTF-8 files with one header row. The cleaner accepts comma, tab or semicolon separators. Each table supports up to 10,000 data rows, 256 columns, 150,000 cells and 2 million characters. Translation checks require two comma-separated files with <code>key,source,translation</code> headers. Review complex plural rules manually.</p></details>
 <details><summary>How do I run it?</summary><p>Download suite.zip from itch.io, extract it and open Mountain Studio.html in a recent desktop browser with JavaScript enabled. Work on copies. Save before closing the tab. The paid app runs locally without a network connection.</p></details>
 </section>
-<section><p>Also available from Mountain · <a href="index.html">Free CSV checker</a> · <a href="library.html#game-playtest">Free playtest tracker</a></p></section>
-</main><footer><a href="data-qa-studio.html">Demo</a><a href="csv-import-guide.html">CSV imports</a><a href="localization-check.html">Localization</a><a href="bug-report.html">Bug reports</a></footer><p class="fine">This site counts anonymous page views, sample use and product clicks by referral category and link label. No file contents or personal identifiers are collected by the counter.</p><script src="studio-events.js" data-page="compare"></script></body></html>
+<section><p>Managing fixes over several builds? <a href="https://mountaindigitaltools.itch.io/indie-playtest-bug-triage" rel="noreferrer">Explore the separate Playtest &amp; Bug Triage Kit</a>.</p><p>Also available from Mountain · <a href="index.html">Free CSV checker</a> · <a href="library.html#game-playtest">Free playtest tracker</a></p></section>
+</main><footer><a href="data-qa-studio.html">Demo</a><a href="csv-import-guide.html">CSV imports</a><a href="localization-check.html">Localization</a><a href="bug-report.html">Bug reports</a></footer><p class="fine">This site counts anonymous page views, sample use and product clicks by referral category and link label. No file contents or personal identifiers are collected by the counter.</p><script src="studio-events.js?v=66" data-page="compare"></script></body></html>

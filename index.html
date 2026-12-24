@@ -22,7 +22,7 @@
 <label>Expected header<textarea id="expected" maxlength="16384" spellcheck="false" rows="2" placeholder="order_id,date,total"></textarea></label>
 <label>Header from your export<textarea id="actual" maxlength="16384" spellcheck="false" rows="2" placeholder="order_id,date,date,amount"></textarea></label>
 <button id="check">Check columns</button><button id="demo">Try example</button><button id="clear">Clear</button>
-<pre id="output" aria-live="polite">Ready for two headers.</pre>
+<pre id="output" aria-live="polite">Ready for two headers.</pre><p>Need to clean rows too? <a href="csv-import-guide.html#demo">Try trimming and removing duplicates in a free sample</a>.</p>
 <section id="example" aria-labelledby="guide-title"><b>WORKED EXAMPLE</b>
 <h2 id="guide-title">Why does my CSV import say a required column is missing?</h2><p>Try the example above. The template expects <code>order_id,date,total</code>. The export repeats <code>date</code> and adds <code>amount</code>. The importer still cannot find <code>total</code>.</p><p>Confirm that the amount includes the same taxes and fees as the expected total before renaming it. Check which date each column represents. A shipping date and an order date need distinct names.</p>
 <details><summary>What if the names look identical?</summary><p>Check for a trailing space, a change in capitalization or a different order. Put double quotes around a name that contains a comma.</p></details>

@@ -31,6 +31,8 @@
  function choose(hash){
   if(!tabs.some(a=>a.hash===hash))return
   selected=hash.slice(1)
+  const note=document.getElementById('orderNote')
+  if(note)note.hidden=selected!=='shopify'
   for(const a of tabs)a.setAttribute('aria-current',String(a.hash===hash))
   lite.classList.remove('open')
   lite.contentWindow.postMessage(selected,'*')

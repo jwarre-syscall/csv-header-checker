@@ -20,7 +20,7 @@
 #check .twins{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:20px 0}
 #check .twins div{padding:18px;background:#e3ecdc;border-radius:14px}
 #check .twins div:last-child{background:#fae2b5}
-#check p{margin:6px 0}
+#orderNote{padding:18px;background:#e3ecdc;border-left:4px solid #326659;border-radius:10px;margin-bottom:12px}#orderNote h3{margin:5px 0;font:600 24px Georgia}#check p{margin:6px 0}
 #check summary{cursor:pointer;padding:12px 0}
 #check h2{font:600 clamp(27px,4.5vw,42px)/1.14 Georgia;margin:8px 0}
 #check .privacy{color:#2e544c;font-size:14px}
@@ -32,11 +32,18 @@
 </style></head>
 <body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#check">Check my CSV</a><a href="#edition">Offline edition &middot; $9</a></nav>
 <main><header><small>FIELD GUIDE / DATA &amp; QA / 02</small><h1>CSV import checklist for IDs, quoted commas and duplicates</h1><p>Keep leading zeros intact, test commas inside fields and distinguish duplicate records from repeat orders. Work through a free CSV cleanup example.</p></header><section id="check" aria-labelledby="liteTitle">
-<span class="targets" id="orders"></span><span class="targets" id="inventory"></span><span class="targets" id="invoices"></span>
+<span class="targets" id="shopify"></span><span class="targets" id="orders"></span><span class="targets" id="inventory"></span><span class="targets" id="invoices"></span>
 <small>FREE / CSV PREVIEW</small>
 <h2 id="liteTitle">Spot a repeat before you delete it.</h2>
 <p>Choose your own file or solve a practice case. Compare complete rows, including quoted fields and IDs with leading zeros.</p>
-<div class="tabs" aria-label="Practice cases"><a href="#orders">Orders</a><a href="#inventory">Inventory</a><a href="#invoices">Invoices</a></div>
+<div class="tabs" aria-label="Practice cases"><a href="#orders">Orders</a><a href="#inventory">Inventory</a><a href="#invoices">Invoices</a><a href="#shopify">Shopify-style orders</a></div>
+<aside id="orderNote" hidden>
+<small>ORDER EXPORTS / FICTIONAL DATA</small>
+<h3>Does a blank total mean a bad row?</h3>
+<p>A single order can span several lines. The order total may appear only once. Keep the item quantity and SKU on every line, including the ones with empty totals.</p>
+<p>In this simplified example, a sync copied one row. Look at every field before deciding which line to set aside. In a real export, compare against the original order and fulfillment record first. Even two identical items can be legitimate.</p>
+<p><a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders" rel="noreferrer">Read Shopify’s order export guide</a>. This independent exercise uses five fields and is not a Shopify import template.</p>
+</aside>
 <iframe id="lite" sandbox="allow-scripts" title="Private CSV checker and practice cases" srcdoc='&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
@@ -67,6 +74,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 &lt;/main&gt;&lt;script&gt;
 &#x27;use strict&#x27;
 const cases={
+shopify:[&#x27;Shopify-style export&#x27;,&#x27;A sync copied one line twice. Each item appears once per order. Which row was copied? How many units should ship?&#x27;,&#x27;Row 4 repeats row 3. Keep the first Map line even with its blank Total. The two orders contain four units across three lines. Order totals add to $40.&#x27;,&#x27;Name,Total,Lineitem quantity,Lineitem name,Lineitem sku\n#1001,28.00,1,Mug,0042\n#1001,,2,Map,0051\n#1001,,2,Map,0051\n#1002,12.00,1,Mug,0042&#x27;],
 orders:[&#x27;Shop orders&#x27;,&#x27;Which of the four lines is a repeat if each order lists each product once?&#x27;,&#x27;CSV row 4 repeats row 2 after trimming. Keep the Map line too. You have three lines and four units.&#x27;,&#x27;Order,Item,Qty,Destination\n0012,Mug,1,&quot;Boise, ID&quot;\n0012,Map,2,&quot;Boise, ID&quot;\n0012, Mug ,1,&quot;Boise, ID&quot;\n0013,Mug,1,&quot;Bend, OR&quot;&#x27;],
 inventory:[&#x27;Inventory count&#x27;,&#x27;Each SKU has one count per location. How many units are in stock across both locations?&#x27;,&#x27;CSV row 5 repeats row 3 after trimming. The total falls from 31 to 25 units. Keep both East and West counts.&#x27;,&#x27;SKU,Location,Units\n0042,East,8\n0042,West,6\n0043,East,2\n0042, West ,6\n0043,West,9&#x27;],
 invoices:[&#x27;Freelance invoices&#x27;,&#x27;Each service appears once per invoice. What should the two invoices total?&#x27;,&#x27;CSV rows 5 and 6 repeat rows 2 and 4 after trimming. Design, Hosting and Editing total $480.&#x27;,&#x27;Invoice,Service,USD\n0071,Design,350\n0071,Hosting,30\n0072,Editing,100\n0071, Design ,350\n0072,Editing,100&#x27;]
@@ -216,4 +224,4 @@ document.onclick=e=&gt;{if(e.isTrusted&amp;&amp;e.target.matches(&#x27;input,but
 <details><summary>How do I run it?</summary><p>Download suite.zip from itch.io, extract it and open Mountain Studio.html in a recent desktop browser with JavaScript enabled. Work on copies. Save before closing the tab. The paid app runs locally without a network connection.</p></details>
 </section>
 <section><p>Tracking invoices or inventory after cleanup? <a href="https://mountaindigitaltools.itch.io/invoice-inventory-trackers" rel="noreferrer">See Mountain’s separate tracking tools</a>.</p><p>Also available from Mountain · <a href="index.html">Free CSV checker</a> · <a href="library.html#game-playtest">Free playtest tracker</a></p></section>
-</main><footer><a href="data-qa-studio.html">Demo</a><a href="localization-check.html">Localization</a><a href="bug-report.html">Bug reports</a><a href="compare-tools.html">Compare tools</a></footer><p class="fine">This site counts anonymous page views, sample use and product clicks by referral category and link label. No file contents or personal identifiers are collected by the counter.</p><script src="studio-events.js?v=66" data-page="csvimport"></script></body></html>
+</main><footer><a href="data-qa-studio.html">Demo</a><a href="localization-check.html">Localization</a><a href="bug-report.html">Bug reports</a><a href="compare-tools.html">Compare tools</a></footer><p class="fine">This site counts anonymous page views, sample use and product clicks by referral category and link label. No file contents or personal identifiers are collected by the counter.</p><script src="studio-events.js?v=67" data-page="csvimport"></script></body></html>

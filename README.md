@@ -4,6 +4,8 @@
 
 Try a CSV cleanup exercise in the browser. No sign-in or software installation. Start with a fictional export, or choose a small file and inspect matches before changing the original.
 
+[Watch two 16-second examples](https://jwarre-syscall.github.io/csv-header-checker/data-qa-studio.html#watch) or expand the text walkthroughs.
+
 ## Pick a case
 
 | Practice file | What to check |

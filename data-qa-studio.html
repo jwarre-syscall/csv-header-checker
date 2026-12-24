@@ -29,8 +29,14 @@
 #check #copied{overflow-wrap:anywhere}
 #check .targets{display:block;position:relative;top:-6px;height:0}
 @media(max-width:590px){#check iframe{height:525px}#check iframe.open{height:960px}#check .twins{grid-template-columns:1fr}#check button,#check .tabs a{font-size:14px;padding:8px 10px}}
+#watch{scroll-margin-top:12px}#watch h2{font:600 clamp(26px,4vw,38px)/1.15 Georgia;margin:8px 0 14px}
+#watch .films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:20px}
+#watch figure{margin:0;background:white;border:1px solid #b5c5b8;border-radius:20px;padding:14px}
+#watch h3{font-size:20px;line-height:1.25;margin:0 0 10px}
+#watch video{width:100%;max-width:325px;display:block;aspect-ratio:2/3;margin:0 auto;background:#123b3b;border-radius:12px}
+#watch summary{cursor:pointer;font-weight:600;padding:13px 0}#watch p{margin:0 0 12px}#watch a{display:inline-block;padding:9px 0}
 </style></head>
-<body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#check">Check my CSV</a><a href="#edition">Offline edition &middot; $9</a></nav>
+<body><nav><b>MOUNTAIN</b><a href="library.html">Tool library</a><a href="#check">Check my CSV</a><a href="#edition">Offline edition &middot; $9</a><a href="#watch">Watch examples</a></nav>
 <main><header><small>FIELD GUIDE / DATA &amp; QA / 01</small><h1>Free CSV duplicate checker and Studio demo</h1><p>Check your CSV locally for repeated rows, extra spaces and leading zeros. Try four free cases, including Shopify-style order exports.</p></header><section id="check" aria-labelledby="liteTitle">
 <span class="targets" id="shopify"></span><span class="targets" id="orders"></span><span class="targets" id="inventory"></span><span class="targets" id="invoices"></span>
 <small>FREE / CSV PREVIEW</small>
@@ -174,7 +180,13 @@ sample(&#x27;orders&#x27;)
 <div class="share"><button type="button" id="copyCase">Copy practice link</button><span id="copied" role="status">Shares the example only. Your file stays private.</span></div>
 <p class="privacy">No account needed. File processing runs locally in an isolated frame with network access blocked. Selecting another example clears the preview. The site can count a button action, without the filename, rows or results.</p>
 <div class="twins"><div><b>Free browser preview</b><p>See up to 25 rows with repeats first. Check the effect of trimming spaces and hiding exact matches across 500 rows.</p></div><div><b>Studio · $9 USD once</b><p>Export a cleaned copy, an audit log and a session you can reopen. Work offline on up to 10,000 data rows within size limits.</p><a href="#edition">See the desktop app and limits</a></div></div>
-</section>
+</section><section id="watch"><small>FREE / SILENT DEMOS</small><h2>Find the repeated line</h2><div class="films"><figure><h3>Pack the right quantity</h3>
+<video controls muted playsinline preload="none" poster="orders-poster.png" aria-label="Pack the right quantity, silent walkthrough" aria-describedby="notes-orders" src="orders-demo.mp4">Open the text walkthrough below to follow along.</video>
+<figcaption><details><summary>Read the walkthrough</summary><p id="notes-orders">Order 0012 contains a Mug and two Maps. Trimming spaces reveals a repeated Mug row. Keep both different products and the Mug from order 0013. Three lines remain, representing four units.</p></details>
+<a href="#orders">Try the order challenge</a></figcaption></figure><figure><h3>Check the invoice total</h3>
+<video controls muted playsinline preload="none" poster="invoices-poster.png" aria-label="Check the invoice total, silent walkthrough" aria-describedby="notes-invoices" src="invoices-demo.mp4">Open the text walkthrough below to follow along.</video>
+<figcaption><details><summary>Read the walkthrough</summary><p id="notes-invoices">Design and Hosting share an invoice number. Keep both services. Two repeated entries inflate the total from $480 to $930. Review them against the source before accepting the lower total.</p></details>
+<a href="#invoices">Try the invoice challenge</a></figcaption></figure></div><a href="#edition">Compare the preview with $9 Studio</a></section>
 <article id="workshop"><small>FREE CSV WORKSHOP</small>
 <h2>Which row should you delete?</h2>
 <p>This shop has one line per item in each order. A sync copied one line and added spaces. Find the extra row while keeping all four units.</p>

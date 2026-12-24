@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Inventory coverage calculator | Mountain</title><meta name="description" content="Estimate days of supply, compare current stock with a reorder point and check what a delayed delivery could mean."><link rel="canonical" href="https://jwarre-syscall.github.io/csv-header-checker/stock-coverage.html"><meta property="og:title" content="Inventory coverage calculator"><meta property="og:description" content="Estimate days of supply, compare current stock with a reorder point and check what a delayed delivery could mean."><meta property="og:url" content="https://jwarre-syscall.github.io/csv-header-checker/stock-coverage.html"><meta property="og:image" content="https://jwarre-syscall.github.io/csv-header-checker/mountain.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Inventory coverage calculator", "url": "https://jwarre-syscall.github.io/csv-header-checker/stock-coverage.html", "operatingSystem": "Any", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><style>.desk62{margin:28px auto;padding:clamp(18px,4vw,40px);max-width:870px;background:#fffaf0;color:#0e3739;border:1px solid #d0d9ce;border-radius:19px;scroll-margin-top:20px;font:17px/1.55 system-ui}.desk62 *{box-sizing:border-box}.desk62 h2{font:bold clamp(26px,5vw,39px)/1.1 Georgia,serif;color:#0e3739;margin:10px 0 16px}.desk62 small{color:#286652;letter-spacing:1px;font:bold 13px monospace}.desk62 .fields62{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px}.desk62 label{font-size:14px;font-weight:bold;display:block}.desk62 input{display:block;width:100%;padding:12px;font:18px system-ui;margin-top:6px;background:white;color:#133b39;border-radius:8px;border:1px solid #759790}.desk62 output{display:block;white-space:pre-line;background:#123c40;color:#fff9e6;border-radius:12px;padding:18px;margin:20px 0}.desk62 output::first-line{font-size:22px;color:#b3efce;font-weight:bold}.desk62 button{background:#fbd578;color:#133b39;border-radius:8px;padding:12px 18px;border:none;font:bold 15px system-ui;margin:14px 8px 0 0;cursor:pointer}.desk62 a{color:#116559;text-decoration:underline}.desk62 p{color:#164644;max-width:68ch}.desk62 details{font-size:15px;margin:1em 0}.desk62 summary{cursor:pointer;font-weight:bold}</style><style>
+*{box-sizing:border-box}body{margin:auto;padding:0 20px 45px;background:#edf1e9;color:#12383b;font:17px/1.55 system-ui;max-width:930px}a{color:#0d6456;text-underline-offset:3px}nav,footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px 0}nav strong{margin-right:auto;letter-spacing:3px}h1{font:bold clamp(34px,6vw,62px)/1.05 Georgia;margin:16px 0 22px;max-width:740px}header p{max-width:66ch}.stage{background:#112f35;color:#fff8e6;border-radius:22px;padding:clamp(18px,5vw,38px);margin:22px auto}.stage h2{font:600 21px/1.3 system-ui;margin:7px 0}.stage small{color:#9ddac8;font-weight:bold;letter-spacing:1.6px}.stage button{background:#ffda77;border:0;color:#112f35;padding:13px 19px;border-radius:8px;font:bold 16px system-ui;cursor:pointer;margin:0 9px 6px 0}.stage button+button{background:#def0e5}.stage ol{padding:0;list-style:none;display:grid;gap:14px}.stage li{border-radius:14px;padding:12px 16px;border:2px solid #376369}.stage li b{display:block;color:#a8ebd3;font-size:24px}.stage li.on{background:#184c50;border-color:#ffda77}.stage li.on b{color:#ffda77}.track{height:6px;background:#386268;border-radius:6px;margin:20px 0}.track span{display:block;width:33.333%;height:100%;background:#ffda77;border-radius:6px}.desk62{max-width:100%}.links{display:flex;flex-wrap:wrap;gap:18px}button:focus-visible,a:focus-visible{outline:4px solid #de792e;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .65s ease}.stage li{transition:background .4s ease,transform .4s ease}.stage li.on{transform:translateX(5px)}}
+@media print{.stage,.stage li,.stage li b,.stage small,.stage li.on b{color:black!important;background:white!important}.stage button,.track,nav,footer{display:none}.desk62{break-before:page}}
+</style></head><body><nav><strong>MOUNTAIN</strong><a href="library.html">All tools</a><a href="desk-guides.zip" download>Get the five offline guides</a></nav><main><header>FIELD GUIDE / 02<h1>Inventory coverage calculator</h1><p>Estimate days of supply, compare current stock with a reorder point and check what a delayed delivery could mean.</p><a href="#desk-stock">Jump to the calculator</a></header>
+ <section class="stage"><small id="state" aria-live="polite">STEP 01 / 03</small><h2>Will 90 units last until delivery?</h2><div class="track"><span></span></div><ol><li><b>5 units a day</b>Divide 70 units sold by the 14 days observed. Assume sales stay at this pace.</li><li><b>80 units</b>Allow 12 delivery days and four safety days. At five sales a day, order when stock reaches 80 units.</li><li><b>2 days to act</b>With 90 units on hand, ten units separate you from the reorder point. Change delivery time to 15 days to test a delay.</li></ol><button id="play">Play example</button><button id="next">Next step</button></section><section class="desk62" data-key="stock" id="desk-stock"><small>MOUNTAIN / UNITS / EDIT THE EXAMPLE</small><h2>Try your numbers</h2><p>Edit the example below. Reloading clears your changes. Print a copy to keep your results.</p><div class="fields62"><label>Units available<input type="number" min="0" max="9999999" step="1" value="90" autocomplete="off"></label><label>Units sold<input type="number" min="0" max="9999999" step="1" value="70" autocomplete="off"></label><label>Days observed<input type="number" min="0" max="9999999" step="1" value="14" autocomplete="off"></label><label>Lead time in days<input type="number" min="0" max="9999999" step="1" value="12" autocomplete="off"></label><label>Safety days<input type="number" min="0" max="9999999" step="1" value="4" autocomplete="off"></label></div><button type="button">Reset example</button><output aria-live="polite"></output><details><summary>How to read this example</summary><p>Five units a day for 16 days needs 80 units. If a shipment takes three extra days, the same buffer requires 95. Assumes steady demand and no incoming stock.</p></details><p><a href="reorder.html">Plan a reorder</a> &middot; <a href="https://mountaindigitaltools.itch.io/invoice-inventory-trackers">Free inventory spreadsheet</a></p><a href="library.html">All tools</a></section></main><footer><a href="project-margin.html">Freelance project margin planner</a><a href="subscription-cost.html">Subscription cost tracker</a><a href="budget-planner.html">Monthly budget worksheet</a><a href="bug-burndown.html">Game bug burn-down calculator</a></footer><script data-desk="62">
+(()=>{
+function calculate(key,x){
+ const [a,b,c,d,e]=x
+ const cash=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})
+ const num=v=>Number(v.toFixed(2))
+ if(key==='project'){
+  if(!e||!c&&!d)throw Error('Enter a positive rate and total hours.')
+  const spare=(a-b)/e-c-d
+  return [cash((a-b)/(c+d))+' per hour after expenses',cash(a-b)+' available for labor',num(Math.abs(spare))+(spare<0?' hours above target time':' hours to spare'),cash((c+d)*e+b)+' fee for your target']
+ }
+ if(key==='stock'){
+  if(!c)throw Error('Enter at least one observation day.')
+  if(!b)return ['No recorded sales','No depletion date can be estimated.']
+  const n=Math.ceil(b*(d+e)/c)
+  return [num(a*c/b)+' days of stock',n+' units at reorder point',a<=n?'At or below reorder point':(a-n)+' units above reorder point']
+ }
+ if(key==='subscriptions'){
+  const m=a+b+c
+  if(e>m)throw Error('Cancellation cannot exceed total monthly plans.')
+  return [cash(m*12+d)+' per year',cash(m+d/12)+' monthly equivalent',cash(e*12)+' potential annual savings',cash((m-e)*12+d)+' after cancellation per year']
+ }
+ if(key==='budget'){
+  const r=a-b-c-d/12-e
+  return [cash(Math.abs(r))+(r<0?' shortfall':' remaining'),cash(d/12)+' monthly reserve for irregular costs',cash(b+c+d/12+e)+' planned monthly outflow']
+ }
+ if(e>d)throw Error('Retest days cannot exceed remaining days.')
+ const net=b-c,days=d-e
+ const remain=Math.max(0,a-net*days)
+ return [remain+' projected bugs at retest',net+' net fixes per day',net>0?Math.ceil(a/net)+' days to clear backlog':a||net<0?'Backlog cannot shrink at this pace.':'No backlog',days+' fixing days available']
+}
+document.querySelectorAll('.desk62').forEach(s=>{
+ const key=s.dataset.key,fields=[...s.querySelectorAll('input')],out=s.querySelector('output')
+ function draw(){
+  try{
+   const x=fields.map(i=>{
+    const v=i.value.trim()
+    if(!/^[0-9]{1,7}(?:[.][0-9]{1,2})?$/.test(v)||i.step==='1'&&!Number.isInteger(+v))
+      throw Error('Check '+i.parentElement.textContent+'. Enter '+(i.step==='1'?'a whole number':'a number with up to two decimals')+' from 0 to 9999999.')
+    if(+v>9999999)throw Error('Maximum value is 9999999.')
+    return +v
+   })
+   out.textContent=calculate(key,x).join(String.fromCharCode(10))
+  }catch(e){out.textContent=e.message}
+ }
+ fields.forEach(i=>i.oninput=draw)
+ s.querySelector('button').onclick=()=>{fields.forEach(i=>i.value=i.defaultValue);draw()}
+ draw()
+})
+})()
+</script><script>
+(()=>{
+const frames=[...document.querySelectorAll('.stage li')],bar=document.querySelector('.track span'),play=document.querySelector('#play'),next=document.querySelector('#next'),state=document.querySelector('#state')
+let index=0,clock
+function show(i){index=i;frames.forEach((f,j)=>f.classList.toggle('on',i===j));bar.style.width=((i+1)*100/3)+'%';state.textContent='STEP 0'+(i+1)+' / 03'}
+function pause(){clearInterval(clock);clock=null;play.textContent=index===2?'Replay example':'Play example'}
+play.onclick=()=>{if(clock)return pause();if(index===2)show(0);play.textContent='Pause';clock=setInterval(()=>{if(index===2)return pause();show(index+1)},6000)}
+next.onclick=()=>{show((index+1)%3);pause()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+show(0)
+})()
+</script></body></html>

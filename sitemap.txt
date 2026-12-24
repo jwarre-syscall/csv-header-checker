@@ -1,4 +1,3 @@
-https://jwarre-syscall.github.io/csv-header-checker/
 https://jwarre-syscall.github.io/csv-header-checker/acquisition.html
 https://jwarre-syscall.github.io/csv-header-checker/break-even.html
 https://jwarre-syscall.github.io/csv-header-checker/capacity.html
@@ -12,6 +11,7 @@ https://jwarre-syscall.github.io/csv-header-checker/discount.html
 https://jwarre-syscall.github.io/csv-header-checker/discounts.html
 https://jwarre-syscall.github.io/csv-header-checker/duplicates.html
 https://jwarre-syscall.github.io/csv-header-checker/hourly.html
+https://jwarre-syscall.github.io/csv-header-checker/
 https://jwarre-syscall.github.io/csv-header-checker/inventory.html
 https://jwarre-syscall.github.io/csv-header-checker/library.html
 https://jwarre-syscall.github.io/csv-header-checker/margin.html
@@ -28,3 +28,8 @@ https://jwarre-syscall.github.io/csv-header-checker/scope.html
 https://jwarre-syscall.github.io/csv-header-checker/stock.html
 https://jwarre-syscall.github.io/csv-header-checker/utilization.html
 https://jwarre-syscall.github.io/csv-header-checker/workload.html
+https://jwarre-syscall.github.io/csv-header-checker/project-margin.html
+https://jwarre-syscall.github.io/csv-header-checker/stock-coverage.html
+https://jwarre-syscall.github.io/csv-header-checker/subscription-cost.html
+https://jwarre-syscall.github.io/csv-header-checker/budget-planner.html
+https://jwarre-syscall.github.io/csv-header-checker/bug-burndown.html

@@ -1,8 +1,2 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://jwarre-syscall.github.io/csv-header-checker/</loc></url>
-<url><loc>https://jwarre-syscall.github.io/csv-header-checker/duplicates.html</loc></url>
-<url><loc>https://jwarre-syscall.github.io/csv-header-checker/columns.html</loc></url>
-<url><loc>https://jwarre-syscall.github.io/csv-header-checker/hourly.html</loc></url>
-<url><loc>https://jwarre-syscall.github.io/csv-header-checker/runway.html</loc></url>
-</urlset>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jwarre-syscall.github.io/csv-header-checker/break-even.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/collection.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/columns.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/csv-import.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/duplicates.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/hourly.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/margin.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/payment.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/quote.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/reserve.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/runway.html</loc></url><url><loc>https://jwarre-syscall.github.io/csv-header-checker/scope.html</loc></url></urlset>

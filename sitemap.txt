@@ -33,3 +33,8 @@ https://jwarre-syscall.github.io/csv-header-checker/stock-coverage.html
 https://jwarre-syscall.github.io/csv-header-checker/subscription-cost.html
 https://jwarre-syscall.github.io/csv-header-checker/budget-planner.html
 https://jwarre-syscall.github.io/csv-header-checker/bug-burndown.html
+https://jwarre-syscall.github.io/csv-header-checker/data-qa-studio.html
+https://jwarre-syscall.github.io/csv-header-checker/csv-import-guide.html
+https://jwarre-syscall.github.io/csv-header-checker/localization-check.html
+https://jwarre-syscall.github.io/csv-header-checker/bug-report.html
+https://jwarre-syscall.github.io/csv-header-checker/compare-tools.html
